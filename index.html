@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>星穹圣诞工坊 · Celestial Noël Atelier</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="canvas-root"></div>
+
+    <!-- Top Brand & Countdown Header -->
+    <header class="hud-top">
+      <div class="brand-block">
+        <div class="brand-pill">
+          <span class="brand-star">✦</span>
+          <span class="brand-name">NOËL ATELIER</span>
+          <span class="stage-badge" id="stage-badge">✦ 星穹圣诞工坊</span>
+        </div>
+        <h1 class="hero-script">Merry Christmas</h1>
+        <p class="hero-sub" id="hero-sub">致 特别的你 · 代码织就的冬夜星光</p>
+      </div>
+
+      <div class="countdown-card" id="countdown-card">
+        <div class="cd-label">CHRISTMAS COUNTDOWN</div>
+        <div class="cd-grid">
+          <div><span id="cd-days">27</span><small>DAYS</small></div>
+          <div class="cd-sep">:</div>
+          <div><span id="cd-hours">13</span><small>HRS</small></div>
+          <div class="cd-sep">:</div>
+          <div><span id="cd-mins">48</span><small>MIN</small></div>
+          <div class="cd-sep">:</div>
+          <div><span id="cd-secs">00</span><small>SEC</small></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Floating Frosted-Glass Live Code Terminal -->
+    <aside class="code-terminal" id="code-terminal">
+      <div class="term-header">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="term-title">christmas.atelier.ts — LIVE</span>
+      </div>
+      <div class="term-body" id="term-body">
+        <div class="term-line"><span class="prompt">❯</span> import { StarlightTree, WaxCard3D } from "noel-atelier";</div>
+        <div class="term-line"><span class="prompt">❯</span> await StarlightTree.summon({ particles: 32000 });</div>
+      </div>
+    </aside>
+
+    <!-- Grand Finale Gilded Calligraphy Overlay (Cinema Mode) -->
+    <section class="finale-overlay" id="finale-overlay">
+      <div class="finale-kicker">✦  NOËL ATELIER · 2026  ✦</div>
+      <div class="finale-title">Merry Christmas</div>
+      <div class="finale-cn" id="finale-cn">圣诞快乐 · 星穹之下，愿你岁岁平安</div>
+    </section>
+
+    <!-- Seamless Bridge Transition Card into Live Demo Recording -->
+    <section class="demo-bridge-overlay" id="demo-bridge-overlay">
+      <div class="bridge-card">
+        <div class="bridge-kicker">✦   INTERACTIVE SHOWCASE   ✦</div>
+        <div class="bridge-title">实机交互演示</div>
+        <div class="bridge-divider"><span id="bridge-bar"></span></div>
+        <div class="bridge-sub">四重粒子变形 · 3D 立体贺卡 · 极光流光换装 · AI 隔空手势</div>
+      </div>
+    </section>
+
+    <!-- Interactive Control Dock (hidden automatically in ?render=1 video capture mode) -->
+    <nav class="control-dock" id="control-dock">
+      <div class="dock-row">
+        <button class="dock-btn active" data-morph="tree">🎄 圣诞树</button>
+        <button class="dock-btn" data-morph="galaxy">🌌 星河炸裂</button>
+        <button class="dock-btn" data-morph="heart">💖 星尘爱心</button>
+        <button class="dock-btn" data-morph="year">✨ 2026星阵</button>
+        <button class="dock-btn accent" id="btn-card">💌 展开3D立体贺卡</button>
+      </div>
+      <div class="dock-row">
+        <button class="dock-btn theme-btn active" data-theme="celestial">鎏金星穹</button>
+        <button class="dock-btn theme-btn" data-theme="aurora">极光冰晶</button>
+        <button class="dock-btn theme-btn" data-theme="crimson">红绒圣夜</button>
+        <button class="dock-btn theme-btn" data-theme="sakura">樱雪星愿</button>
+        <span class="dock-divider"></span>
+        <button class="dock-btn" id="btn-lantern">🏮 放飞星灯</button>
+        <button class="dock-btn" id="btn-firework">🎆 燃放烟花</button>
+        <button class="dock-btn" id="btn-music">🎵 八音盒</button>
+        <button class="dock-btn" id="btn-gesture">🖐 AI手势</button>
+        <button class="dock-btn" id="btn-toggle-cam" style="display:none">📷 隐藏镜头</button>
+        <button class="dock-btn" id="btn-demo">🎬 大片演示</button>
+        <button class="dock-btn" id="btn-customize">⚙️ 定制祝福</button>
+      </div>
+    </nav>
+
+    <!-- Customizer Drawer -->
+    <div class="drawer" id="custom-drawer">
+      <div class="drawer-head">
+        <span>✦ 定制专属圣诞树与 3D 贺卡</span>
+        <button id="btn-close-drawer">✕</button>
+      </div>
+      <div class="hud-toggles">
+        <div class="hud-toggles-title">界面元素显示（快捷键 H 一键全隐/全显）</div>
+        <div class="hud-toggle-grid">
+          <label class="toggle-chip"><input type="checkbox" id="toggle-brand" checked /><span>左上标题</span></label>
+          <label class="toggle-chip"><input type="checkbox" id="toggle-countdown" checked /><span>右上倒计时</span></label>
+          <label class="toggle-chip"><input type="checkbox" id="toggle-terminal" checked /><span>代码终端</span></label>
+          <label class="toggle-chip"><input type="checkbox" id="toggle-dock" checked /><span>底部控制栏</span></label>
+          <label class="toggle-chip"><input type="checkbox" id="toggle-camera" checked /><span>手势摄像头</span></label>
+        </div>
+      </div>
+      <label>
+        收件人昵称
+        <input id="input-recipient" type="text" value="特别的你" maxlength="16" />
+      </label>
+      <label>
+        3D 贺卡内页祝福语
+        <textarea id="input-message" rows="3">愿今夜的星光与代码，
+都为你温柔绽放。
+平安喜乐，圣诞快乐！</textarea>
+      </label>
+      <label>
+        落款署名
+        <input id="input-signature" type="text" value="— From 星穹工坊" maxlength="20" />
+      </label>
+      <label>
+        祈愿星灯文字
+        <input id="input-wish" type="text" value="平安喜乐" maxlength="6" />
+      </label>
+      <button class="apply-btn" id="btn-apply-custom">✨ 保存并更新 3D 贺卡</button>
+    </div>
+
+    <!-- Floating HUD Hide/Expand Toggle Pill (Shortcut: H) -->
+    <button class="hud-master-toggle" id="btn-toggle-hud" title="隐藏/展开界面元素（快捷键 H）">
+      <span class="hud-toggle-icon">👁</span>
+      <span class="hud-toggle-label">隐藏界面 (H)</span>
+    </button>
+
+    <!-- Floating Toast & Live AI Gesture Preview Box -->
+    <div class="toast" id="toast"></div>
+    <div class="gesture-panel" id="gesture-panel">
+      <div class="gesture-media">
+        <video id="gesture-video" class="gesture-video" playsinline muted></video>
+        <canvas id="gesture-canvas" class="gesture-canvas"></canvas>
+        <button class="gesture-hide-btn" id="btn-hide-cam-mini" title="隐藏摄像头小窗（手势仍在后台运行，快捷键 C）">隐藏</button>
+      </div>
+      <div class="gesture-status" id="gesture-status">请将手抬到镜头前</div>
+      <div class="gesture-legend">✊拳树 · 🖐5指星河 · ✋4指贺卡 · ✌️2指爱心 · 🤟3指换装</div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

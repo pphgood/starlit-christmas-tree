@@ -1,0 +1,21 @@
+{
+  "name": "celestial-christmas-atelier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "星穹圣诞工坊 — 3D 粒子代码圣诞树 + 3D 纸雕烫金火漆贺卡 + 粒子变形 + 祈愿星灯 + 手势交互",
+  "scripts": {
+    "dev": "vite --port 5178",
+    "build": "vite build",
+    "preview": "vite preview --port 5178",
+    "render:video": "node scripts/render-video.mjs"
+  },
+  "dependencies": {
+    "@mediapipe/hands": "^0.4.1675469240",
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.50.0",
+    "vite": "^6.1.0"
+  }
+}

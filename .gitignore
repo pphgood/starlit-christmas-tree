@@ -1,0 +1,12 @@
+/node_modules/
+/dist/
+/output/
+/.playwright-cli/
+/oCam 6.mp4
+/背景音乐.mp3
+.env
+.env.*
+*.log
+__pycache__/
+.DS_Store
+Thumbs.db
